@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WebDev Quest: an interactive learning companion for Topic 9 – Web Development." />
+  <title>WebDev Quest | Topic 9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="WebDev Quest home">
+        <span class="brand-mark">W<span>Q</span></span>
+        <span><strong>WebDev</strong><small>QUEST</small></span>
+      </a>
+      <div class="course-label">YOUR COURSE</div>
+      <div class="course-card">
+        <div class="course-icon">⌘</div>
+        <div><strong>CSF3133</strong><small>Topic 09 · Web Development</small></div>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="learn"><span>▤</span> Learning missions</button>
+        <button class="nav-link" data-view="practice"><span>✦</span> Practice zone</button>
+        <button class="nav-link" data-view="flashcards"><span>▣</span> Flashcards</button>
+        <button class="nav-link" data-view="challenge"><span>⚑</span> Final challenge</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-tip"><span>💡</span><strong>Learning tip</strong><p>Learn a concept, practise it, then try to recall it without looking at your notes.</p></div>
+        <div class="sidebar-foot">LEARN · PRACTISE · MASTER</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">CSF3133 <span>/</span> <strong>Topic 09: Web Development</strong></div>
+        <div class="top-actions"><div class="streak-pill">✦ <span id="headerXp">0 XP</span></div><div class="avatar">WQ</div></div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="welcome-banner">
+          <div class="welcome-copy">
+            <div class="eyebrow light">YOUR INTERACTIVE LEARNING COMPANION</div>
+            <h1>Build your knowledge.<br><em>Master the web.</em></h1>
+            <p>Explore the web development process, make smart project decisions and test what you know — one mission at a time.</p>
+            <button class="btn btn-white" data-go="learn">Start learning <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe">⌘</div><span class="float-tag tag-html">&lt;/&gt; HTML</span><span class="float-tag tag-css">✳ CSS</span><span class="float-tag tag-js">JS</span><span class="float-dot dot-one"></span><span class="float-dot dot-two"></span></div>
+          <div class="hero-number">09</div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR PROGRESS</div><h2>Welcome to your learning space</h2><p class="muted">Small steps lead to big progress. Keep going!</p></div><span class="level-chip">🌱 Beginner level</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">✦</div><div><span class="stat-label">TOTAL XP</span><strong id="totalXp">0</strong><small>Keep earning points</small></div></article>
+          <article class="stat-card"><div class="stat-icon purple">▣</div><div><span class="stat-label">MISSIONS</span><strong id="missionCount">0/7</strong><small>Completed missions</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><div><span class="stat-label">ACTIVITIES</span><strong id="activityCount">0</strong><small>Activities completed</small></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel progress-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR JOURNEY</div><h3>Topic 9 progress</h3></div><strong class="progress-percent" id="progressPercent">0%</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-meta"><span id="progressText">0 of 7 missions completed</span><span>7 missions</span></div><div class="next-step"><div class="next-icon">🚀</div><div><strong>Your next step</strong><p id="nextStepText">Start with Mission 01: Web Development Team.</p></div><button class="circle-arrow" data-go="learn" aria-label="Go to missions">→</button></div></section>
+          <section class="panel quick-panel"><div class="eyebrow">QUICK PRACTICE</div><h3>Ready for a quick brain boost?</h3><p class="muted">Test your understanding with short questions and get instant feedback.</p><div class="quick-illustration">🧠<span>?</span></div><button class="btn btn-primary full" data-go="practice">Go to practice zone <span>→</span></button></section>
+        </div>
+
+        <div class="section-heading compact"><div><div class="eyebrow">EXPLORE THE TOPIC</div><h2>Your 7 learning missions</h2></div><button class="text-button" data-go="learn">View all missions →</button></div>
+        <div class="mission-grid" id="homeMissionGrid"></div>
+        <footer class="page-footer">WEBDEV QUEST <span>·</span> CSF3133 <span>·</span> TOPIC 09</footer>
+      </section>
+
+      <section class="view" id="view-learn">
+        <div class="page-intro"><div class="eyebrow">LEARN AT YOUR OWN PACE</div><h1>Learning missions</h1><p>Explore each part of web development. Read the key ideas, then complete the activity to check your understanding.</p></div>
+        <div class="mission-layout"><div class="mission-list" id="missionList"></div><article class="panel lesson-panel" id="lessonPanel"><div class="empty-state"><div>🧭</div><h3>Choose your first mission</h3><p>Select a mission on the left to begin exploring.</p></div></article></div>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="page-intro"><div class="eyebrow">CHECK WHAT YOU KNOW</div><h1>Practice zone</h1><p>Short questions help you retrieve information from memory. Read each question carefully and learn from the feedback.</p></div>
+        <div class="practice-layout"><article class="panel quiz-panel"><div class="quiz-top"><span class="quiz-label">QUICK QUIZ</span><span id="quizCounter">QUESTION 1 OF 8</span></div><div class="quiz-progress"><div id="quizProgressFill"></div></div><div id="quizContent"></div></article><aside class="panel practice-aside"><div class="practice-icon">🎯</div><h3>Think before you choose</h3><p class="muted">Try to answer from memory first. If you are unsure, eliminate options that do not fit the question.</p><div class="aside-divider"></div><div class="aside-stat"><span>Questions</span><strong>8</strong></div><div class="aside-stat"><span>Points available</span><strong>80 XP</strong></div><div class="aside-stat"><span>Attempts</span><strong id="quizAttempts">0</strong></div></aside></div>
+      </section>
+
+      <section class="view" id="view-flashcards">
+        <div class="page-intro"><div class="eyebrow">REMEMBER THE KEY TERMS</div><h1>Flashcards</h1><p>Try to recall the meaning before revealing the answer. Revisit the cards until you can explain each concept confidently.</p></div>
+        <div class="flashcard-wrap"><div class="flashcard-count" id="flashcardCount">CARD 1 OF 8</div><button class="flashcard" id="flashcard" aria-label="Reveal flashcard answer"><span class="flip-hint">CLICK TO FLIP ↻</span><span class="flash-term" id="flashTerm">Conceptualization</span><span class="flash-definition" id="flashDefinition">Define the website's purpose, target audience and key features.</span><span class="flash-bottom">WEBDEV QUEST · TOPIC 09</span></button><div class="flash-controls"><button class="btn btn-outline" id="prevCard">← Previous</button><button class="btn btn-primary" id="nextCard">Next card →</button></div><p class="flash-note">Tip: Say the definition aloud before you flip the card.</p></div>
+      </section>
+
+      <section class="view" id="view-challenge">
+        <div class="page-intro"><div class="eyebrow">PUT IT ALL TOGETHER</div><h1>Final challenge</h1><p>Imagine you are managing a real website project. Apply what you have learned to make suitable project decisions.</p></div>
+        <article class="challenge-banner"><div><span class="challenge-tag">PROJECT SCENARIO</span><h2>Launch a university event website</h2><p>Your university is organising an international technology conference. The organising team needs a website to share event information, publish the programme and allow participants to register.</p></div><div class="challenge-emoji">🌐</div></article>
+        <div class="challenge-grid"><article class="panel challenge-task"><div class="task-number">01</div><h3>Plan the project</h3><p>Which role is responsible for overseeing the project timeline, resources and team?</p><div class="choice-stack" data-challenge="role"><button class="choice" data-answer="Project Manager">Project Manager</button><button class="choice" data-answer="UX/UI Designer">UX/UI Designer</button><button class="choice" data-answer="Copywriter">Copywriter</button></div><div class="feedback" id="feedback-role"></div></article>
+          <article class="panel challenge-task"><div class="task-number">02</div><h3>Understand the users</h3><p>What should the team identify during conceptualization?</p><div class="choice-stack" data-challenge="audience"><button class="choice" data-answer="Intended audience">Intended audience</button><button class="choice" data-answer="Server password">Server password</button><button class="choice" data-answer="Final invoice">Final invoice</button></div><div class="feedback" id="feedback-audience"></div></article>
+          <article class="panel challenge-task"><div class="task-number">03</div><h3>Test the website</h3><p>Which testing checks whether the website works well on different screen sizes?</p><div class="choice-stack" data-challenge="testing"><button class="choice" data-answer="Screen resolution testing">Screen resolution testing</button><button class="choice" data-answer="Content writing">Content writing</button><button class="choice" data-answer="Domain registration">Domain registration</button></div><div class="feedback" id="feedback-testing"></div></article>
+          <article class="panel challenge-task"><div class="task-number">04</div><h3>Choose the hosting</h3><p>The event website expects high traffic and needs substantial control over its server. Which option may be suitable?</p><div class="choice-stack" data-challenge="hosting"><button class="choice" data-answer="Dedicated web server">Dedicated web server</button><button class="choice" data-answer="Free hosting">Free hosting</button><button class="choice" data-answer="Domain registrar">Domain registrar</button></div><div class="feedback" id="feedback-hosting"></div></article></div>
+        <div class="challenge-summary panel"><div><div class="eyebrow">CHALLENGE PROGRESS</div><h3 id="challengeScore">0 of 4 decisions correct</h3><p class="muted">Complete all four decisions to finish this challenge.</p></div><div class="challenge-progress"><div class="progress-track"><div class="progress-fill" id="challengeProgressFill"></div></div><span id="challengeProgressText">0%</span></div></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

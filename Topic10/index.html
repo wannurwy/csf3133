@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive study website for Topic 10: Human-Computer Interaction.">
+  <title>HCI Quest | Topic 10</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">HCI</div>
+        <div><strong>HCI QUEST</strong><small>TOPIC 10 · CSF3133</small></div>
+      </div>
+      <div class="course-chip">HUMAN-COMPUTER INTERACTION</div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="learn"><span>▤</span> Learn the chapter</button>
+        <button class="nav-link" data-view="principles"><span>✦</span> HCI principles</button>
+        <button class="nav-link" data-view="simulation"><span>▣</span> Usability lab</button>
+        <button class="nav-link" data-view="flashcards"><span>▧</span> Flashcards</button>
+        <button class="nav-link" data-view="quiz"><span>✓</span> Quick quiz</button>
+        <button class="nav-link" data-view="challenge"><span>★</span> Final challenge</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-progress">
+          <div class="mini-progress-head"><span>Your progress</span><strong id="sideProgress">0%</strong></div>
+          <div class="progress-track"><div id="sideProgressBar" class="progress-fill"></div></div>
+          <small id="sideCompleted">0 of 7 learning zones completed</small>
+        </div>
+        <div class="sidebar-footer">Learn it. Try it. Remember it.</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">CSF3133 <span>/</span> Topic 10 <span>/</span> <strong>Human-Computer Interaction</strong></div>
+        <div class="topbar-right"><span class="streak">⚡ <b id="xpCount">0</b> XP</span><div class="avatar">S</div></div>
+      </header>
+
+      <section class="view active" id="dashboard">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse"></span> INTERACTIVE LEARNING EXPERIENCE</div>
+            <h1>Make technology<br><em>work for people.</em></h1>
+            <p>Explore how people interact with computers, test what makes an interface usable, and practise making better design decisions.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-go="learn">Start learning <span>→</span></button>
+              <button class="btn btn-ghost" data-go="quiz">Test your knowledge</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Illustration of a person interacting with a digital interface">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="screen-card">
+              <div class="screen-top"><i></i><i></i><i></i><span>USER INTERFACE</span></div>
+              <div class="screen-content">
+                <div class="screen-sidebar"></div>
+                <div class="screen-main"><div class="screen-line wide"></div><div class="screen-line"></div><div class="screen-blocks"><b></b><b></b><b></b></div><div class="screen-button"></div></div>
+              </div>
+            </div>
+            <div class="float-tag tag-user">☺ <span>USER</span></div>
+            <div class="float-tag tag-design">✦ <span>DESIGN</span></div>
+            <div class="hero-dot"></div>
+          </div>
+        </div>
+
+        <div class="welcome-row">
+          <div><div class="section-kicker">YOUR LEARNING SPACE</div><h2>Welcome to Topic 10</h2><p class="muted">Small activities help you understand the big ideas. Complete each zone at your own pace.</p></div>
+          <div class="progress-summary"><div class="progress-ring" id="progressRing"><span id="ringValue">0%</span></div><div><strong>Chapter progress</strong><small id="progressLabel">Ready when you are</small></div></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-icon cyan">▤</span><div><strong>7</strong><small>Learning zones</small></div></div>
+          <div class="stat-card"><span class="stat-icon purple">▧</span><div><strong>12</strong><small>Flashcards</small></div></div>
+          <div class="stat-card"><span class="stat-icon yellow">✓</span><div><strong>10</strong><small>Quiz questions</small></div></div>
+          <div class="stat-card"><span class="stat-icon green">★</span><div><strong>1</strong><small>Final challenge</small></div></div>
+        </div>
+
+        <div class="section-heading"><div><div class="section-kicker">CHAPTER ROADMAP</div><h2>Choose your next mission</h2></div><span class="muted small">Complete a zone to earn XP</span></div>
+        <div class="mission-grid" id="missionGrid"></div>
+      </section>
+
+      <section class="view" id="learn">
+        <div class="page-heading"><div class="section-kicker">MISSION 01–07</div><h1>Learn the chapter</h1><p>Explore the key ideas through short explanations, examples and quick checks.</p></div>
+        <div class="lesson-layout">
+          <aside class="lesson-list" id="lessonList"></aside>
+          <article class="lesson-panel" id="lessonPanel"></article>
+        </div>
+      </section>
+
+      <section class="view" id="principles">
+        <div class="page-heading"><div class="section-kicker">DESIGN THINKING</div><h1>HCI principles</h1><p>Good interfaces help people complete tasks without confusion. Match each design principle to the situation.</p></div>
+        <div class="principle-intro"><div class="principle-icon">✦</div><div><strong>Think like an interface designer</strong><p>Choose a principle, read the example, and decide why it matters.</p></div></div>
+        <div class="principle-grid" id="principleGrid"></div>
+        <div class="activity-card">
+          <div class="section-kicker">MATCHING ACTIVITY</div><h2>Which principle would help?</h2>
+          <p class="muted">A shopping website asks users to confirm before permanently deleting their account. Which principle is being applied?</p>
+          <div class="choice-row" id="principleChoices"></div>
+          <div class="feedback" id="principleFeedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="view" id="simulation">
+        <div class="page-heading"><div class="section-kicker">HANDS-ON USABILITY LAB</div><h1>Fix the booking experience</h1><p>Imagine you are designing an online flight-booking system. Try the interface, spot usability issues, and improve the experience.</p></div>
+        <div class="sim-grid">
+          <div class="sim-card">
+            <div class="sim-browser"><div class="browser-dots"><i></i><i></i><i></i></div><span>skyroute.example / book-flight</span></div>
+            <div class="booking-ui">
+              <div class="booking-brand">skyroute<span>✈</span></div><h2>Find your next flight</h2><p class="muted small">Where would you like to go?</p>
+              <label>From <select id="fromCity"><option>Kuala Lumpur (KUL)</option><option>Kuala Terengganu (TGG)</option><option>Penang (PEN)</option></select></label>
+              <label>To <select id="toCity"><option>Choose destination</option><option>Kota Kinabalu (BKI)</option><option>Johor Bahru (JHB)</option><option>Langkawi (LGK)</option></select></label>
+              <div class="booking-row"><label>Departure <input type="date" id="departDate"></label><label>Passengers <select id="passengers"><option>1 adult</option><option>2 adults</option><option>3 adults</option></select></label></div>
+              <button class="btn btn-primary full" id="searchFlight">Search flights →</button>
+              <div class="sim-message" id="bookingMessage">Tip: complete the form and try searching.</div>
+            </div>
+          </div>
+          <div class="sim-side">
+            <div class="activity-card"><div class="section-kicker">DESIGN CHECKLIST</div><h2>What makes this usable?</h2>
+              <label class="check-item"><input type="checkbox" class="sim-check"> Clear labels for every field</label>
+              <label class="check-item"><input type="checkbox" class="sim-check"> Helpful error messages</label>
+              <label class="check-item"><input type="checkbox" class="sim-check"> Prevent impossible choices</label>
+              <label class="check-item"><input type="checkbox" class="sim-check"> Consistent layout and buttons</label>
+              <div class="check-score"><strong id="checkScore">0/4</strong><span>design checks completed</span></div>
+            </div>
+            <div class="tip-card"><span>💡</span><div><strong>Designer’s question</strong><p>Can a first-time user complete the task easily, accurately and confidently?</p></div></div>
+          </div>
+        </div>
+        <div class="activity-card reflection"><div class="section-kicker">REFLECT</div><h2>What should happen when the user makes a mistake?</h2><div class="choice-row" id="errorChoices"></div><div class="feedback" id="errorFeedback" aria-live="polite"></div></div>
+      </section>
+
+      <section class="view" id="flashcards">
+        <div class="page-heading"><div class="section-kicker">QUICK REVISION</div><h1>Flashcards</h1><p>Flip a card to reveal the explanation. Use the arrows to revise all 12 key terms.</p></div>
+        <div class="flashcard-wrap">
+          <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
+            <div class="flashcard-inner"><div class="flash-front"><span class="card-count" id="cardCount">CARD 01 / 12</span><span class="flash-symbol">✦</span><small>WHAT DOES THIS MEAN?</small><h2 id="cardTerm">Human-Computer Interaction</h2><span class="flip-hint">Click to reveal answer ↻</span></div><div class="flash-back"><span class="card-count">KEY IDEA</span><p id="cardDefinition"></p><span class="flip-hint">Click to see the term ↻</span></div></div>
+          </div>
+          <div class="flash-controls"><button class="round-btn" id="prevCard" aria-label="Previous card">←</button><span id="cardPosition">1 of 12</span><button class="round-btn" id="nextCard" aria-label="Next card">→</button></div>
+          <button class="text-btn" id="shuffleCards">⤨ Shuffle cards</button>
+        </div>
+      </section>
+
+      <section class="view" id="quiz">
+        <div class="page-heading"><div class="section-kicker">CHECK YOUR UNDERSTANDING</div><h1>Quick quiz</h1><p>Ten questions based on the chapter. Choose the best answer and read the explanation.</p></div>
+        <div class="quiz-shell" id="quizShell"></div>
+      </section>
+
+      <section class="view" id="challenge">
+        <div class="page-heading"><div class="section-kicker">PUT IT ALL TOGETHER</div><h1>Final challenge</h1><p>Apply HCI thinking to a realistic university student portal.</p></div>
+        <div class="challenge-card">
+          <div class="challenge-banner"><span>DESIGN BRIEF</span><div class="challenge-illustration">▣</div><h2>Improve the student portal</h2><p>Students use a university portal to register courses, check results and pay fees. Some students find it confusing, especially on mobile phones.</p></div>
+          <div class="challenge-body">
+            <h3>Your task</h3><p class="muted">Select the actions that would make the portal easier and more inclusive to use.</p>
+            <div id="challengeOptions" class="challenge-options"></div>
+            <button class="btn btn-primary" id="submitChallenge">Submit design decisions →</button>
+            <div class="feedback" id="challengeFeedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="main-footer"><span>CSF3133 · TOPIC 10: HUMAN-COMPUTER INTERACTION</span><span>Designed for active learning <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

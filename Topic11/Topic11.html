@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSF3133 | Topic 11: HUMAN — Interactive Learning Lab</title>
+<style>
+:root{
+  --ink:#18233f;--muted:#66718d;--paper:#f7f8ff;--white:#fff;
+  --blue:#4169e1;--cyan:#16c6d8;--purple:#8057e8;--pink:#ed5aa7;
+  --orange:#ff9c43;--green:#21b78b;--yellow:#f4c84b;
+  --shadow:0 14px 38px rgba(35,47,92,.12);--radius:22px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+button,input{font:inherit}button{cursor:pointer}
+.hero{position:relative;overflow:hidden;color:white;padding:54px max(5vw,22px) 46px;background:linear-gradient(115deg,#182a72 0%,#4b3ab0 48%,#bd4d9c 100%)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);opacity:.22}
+.hero:before{width:360px;height:360px;background:#31e5e7;right:4%;top:-190px}
+.hero:after{width:260px;height:260px;background:#ffbd54;right:27%;bottom:-190px}
+.hero-inner{max-width:1180px;margin:auto;position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff66;background:#ffffff1c;padding:7px 13px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.08em}
+.hero h1{font-size:clamp(3rem,8vw,6rem);line-height:.95;margin:22px 0 12px;letter-spacing:-.055em}
+.hero h1 span{color:#68f2ed}
+.hero p{max-width:680px;color:#f0edff;font-size:1.08rem;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{border-radius:999px;padding:8px 13px;background:#ffffff20;border:1px solid #ffffff40;font-size:.85rem;font-weight:700}
+nav{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid #e6e9f5}
+.nav-inner{max-width:1180px;margin:auto;padding:10px 20px;display:flex;gap:8px;overflow:auto}
+.nav-inner a{white-space:nowrap;text-decoration:none;color:#53607e;font-size:.88rem;font-weight:800;padding:9px 13px;border-radius:999px}
+.nav-inner a:hover{background:#edf0ff;color:#4b50bd}
+main{max-width:1180px;margin:30px auto;padding:0 20px 70px}
+.section{margin:38px 0;scroll-margin-top:82px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.13em;font-weight:900;color:#7c66d8}
+h2{font-size:clamp(1.6rem,3vw,2.25rem);letter-spacing:-.035em;margin:3px 0;color:#1d2a50}
+.sub{color:var(--muted);margin:0;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:white;border:1px solid #e8eaf5;border-radius:var(--radius);box-shadow:var(--shadow);padding:21px}
+.card h3{margin:0 0 8px;font-size:1.12rem}
+.card p{margin:5px 0;color:var(--muted)}
+.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.color-top{border-top:5px solid var(--accent,#4169e1)}
+.icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:1.45rem;background:var(--tint,#eef0ff);margin-bottom:13px}
+.tag{display:inline-block;border-radius:999px;padding:4px 9px;font-size:.75rem;font-weight:900;background:var(--tint,#eef0ff);color:var(--accent,#4169e1)}
+.btn{border:0;border-radius:13px;padding:11px 16px;background:linear-gradient(110deg,#4169e1,#8057e8);color:white;font-weight:850;box-shadow:0 7px 16px #5368d533}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.alt{background:#eef0ff;color:#4653b5;box-shadow:none}
+.btn.good{background:linear-gradient(110deg,#18ae8c,#27c8b0)}
+.btn.warn{background:linear-gradient(110deg,#ff9c43,#f16c65)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.statline{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.stat{background:#f5f6fc;border-radius:13px;padding:9px 12px;font-size:.83rem;color:#65708a}
+.stat b{color:#25345f}
+.callout{padding:15px 17px;border-radius:16px;background:linear-gradient(100deg,#e8faff,#f1edff);border:1px solid #dce5ff;color:#34436c}
+label{font-weight:800;font-size:.9rem}
+select,input[type=range]{width:100%;margin:8px 0 14px}
+select{padding:11px;border:1px solid #dfe3f1;border-radius:12px;background:white;color:var(--ink)}
+input[type=range]{accent-color:#765ce2}
+.sim-stage{border-radius:18px;padding:22px;background:linear-gradient(135deg,#eaf8ff,#f5efff);min-height:160px;display:grid;place-items:center;text-align:center}
+.screen{background:#18233f;color:white;border-radius:15px;padding:18px 22px;min-width:180px;box-shadow:0 12px 25px #24365c30}
+.screen .big{font-size:2.2rem;font-weight:950}
+.target-area{height:210px;border-radius:18px;background:linear-gradient(135deg,#edf5ff,#f5edff);position:relative;overflow:hidden;border:1px dashed #bdc6ed}
+.target{position:absolute;border:0;border-radius:12px;background:linear-gradient(135deg,#ff9c43,#f15e9c);color:white;font-weight:900;box-shadow:0 8px 18px #db6b7b55;transition:left .16s ease,top .16s ease}.target-pop{animation:targetPop .22s ease}@keyframes targetPop{0%{transform:scale(.82)}100%{transform:scale(1)}}
+.sequence{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.seqbox{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;color:white;font-size:1.3rem;font-weight:900;background:#b6bfd7}
+.seqbox.active{background:linear-gradient(135deg,#4169e1,#17bfd1);transform:scale(1.08)}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.answer{border:2px solid #e6e9f4;background:white;border-radius:14px;padding:13px;text-align:left;font-weight:750;color:#34415f}
+.answer:hover{border-color:#8d7bea;background:#faf9ff}
+.answer.correct{border-color:#20b88c;background:#eafff7}.answer.wrong{border-color:#ed6b78;background:#fff0f2}
+.feedback{min-height:28px;font-weight:800;margin-top:12px}
+.progress{height:9px;background:#e9ecf7;border-radius:99px;overflow:hidden;margin:12px 0}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#16c6d8,#8057e8,#ed5aa7);transition:width .3s}
+.sense-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sense{border:1px solid #e0e5f4;background:white;border-radius:13px;padding:10px 13px;font-weight:800}
+.sense.active{background:#e9faff;border-color:#16c6d8;color:#087b91}
+.quiz-q{font-size:1.12rem;font-weight:900;color:#25345f}
+footer{text-align:center;color:#7b849b;padding:26px;border-top:1px solid #e6e9f5;font-size:.85rem}
+@media(max-width:800px){.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.section-head{display:block}.answers{grid-template-columns:1fr}.hero{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="kicker">🎓 CSF3133 · TOPIC 11</div>
+  <h1>HUMAN<span>.</span></h1>
+  <p>Discover how people sense, think, remember, feel and interact with technology. Learn through colourful experiments, mini-games and challenges.</p>
+  <div class="hero-meta"><span class="pill">🧠 Human cognition</span><span class="pill">🎮 Learn by playing</span><span class="pill">✨ HCI design thinking</span></div>
+ </div>
+</header>
+<nav><div class="nav-inner">
+ <a href="#start">Start here</a><a href="#senses">Senses & input</a><a href="#vision">Vision lab</a><a href="#movement">Fitts's Law</a><a href="#memory">Memory game</a><a href="#emotion">Emotion & users</a><a href="#modal">Multi-modal</a><a href="#access">Inclusive design</a><a href="#quiz">Quiz</a>
+</div></nav>
+<main>
+<section class="section" id="start">
+ <div class="section-head"><div><div class="eyebrow">Your learning journey</div><h2>Welcome to the Human Lab</h2><p class="sub">The human is at the centre of interactive-system design. Explore the activities below, then test what you have learned.</p></div></div>
+ <div class="grid">
+  <article class="card span-4 color-top" style="--accent:#16b9c9;--tint:#e6fbff"><div class="icon">👁️</div><h3>Perceive</h3><p>Receive information through sight, hearing, touch and other senses.</p><span class="tag">Input channels</span></article>
+  <article class="card span-4 color-top" style="--accent:#8057e8;--tint:#f0eaff"><div class="icon">🧠</div><h3>Remember & process</h3><p>Store information, reason, solve problems and make decisions.</p><span class="tag">Memory & cognition</span></article>
+  <article class="card span-4 color-top" style="--accent:#ed5aa7;--tint:#fff0f8"><div class="icon">💗</div><h3>Feel & act</h3><p>Emotion, movement and individual differences influence interaction.</p><span class="tag">Human response</span></article>
+  <div class="card span-12"><div class="callout"><b>Design question:</b> How can we design an interface that works well for people with different abilities, experiences, emotions and environments?</div></div>
+ </div>
+</section>
+
+<section class="section" id="senses">
+ <div class="section-head"><div><div class="eyebrow">Activity 01 · Input and output</div><h2>Human senses & interaction</h2><p class="sub">In HCI, users receive information from a system and respond by providing input. Explore the channels.</p></div></div>
+ <div class="grid">
+  <div class="card span-5 color-top" style="--accent:#16b9c9">
+   <h3>Choose an input channel</h3><p>Select a sense or input method to see how it contributes to interaction.</p>
+   <div class="sense-row">
+    <button class="sense active" data-sense="sight">👁️ Sight</button><button class="sense" data-sense="hearing">👂 Hearing</button><button class="sense" data-sense="touch">👆 Touch</button><button class="sense" data-sense="voice">🎙️ Voice</button><button class="sense" data-sense="movement">🕺 Movement</button>
+   </div>
+  </div>
+  <div class="card span-7">
+   <div class="sim-stage"><div class="screen"><div id="senseIcon" style="font-size:2rem">👁️</div><div id="senseTitle" class="big">Sight</div><div id="senseText">The user reads labels, icons and visual feedback on the screen.</div></div></div>
+   <div class="statline"><div class="stat"><b>Remember:</b> the user's response becomes system input.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="vision">
+ <div class="section-head"><div><div class="eyebrow">Activity 02 · Vision</div><h2>Vision & readability lab</h2><p class="sub">Explore how brightness and contrast affect the visibility of interface content.</p></div></div>
+ <div class="grid">
+  <div class="card span-5 color-top" style="--accent:#8057e8">
+   <label for="brightness">Screen brightness: <output id="brightVal">75%</output></label><input id="brightness" type="range" min="15" max="100" value="75">
+   <label for="contrast">Text contrast: <output id="contrastVal">70%</output></label><input id="contrast" type="range" min="10" max="100" value="70">
+   <div class="callout">Try lowering brightness and contrast. Notice how quickly text becomes harder to read.</div>
+  </div>
+  <div class="card span-7">
+   <div id="visionSample" class="sim-stage" style="background:#ffffff;color:#26365d">
+    <div><div style="font-size:1.8rem;font-weight:950">Welcome back!</div><p style="color:inherit">Your assignment is ready to view.</p><button class="btn">Open assignment</button></div>
+   </div><p class="feedback" id="visionFeedback">Good visibility. Keep text clear and readable.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="movement">
+ <div class="section-head"><div><div class="eyebrow">Activity 03 · Movement</div><h2>Fitts's Law target challenge</h2><p class="sub">Fitts's Law describes the time taken to reach a target. Larger targets and shorter distances generally make selection faster.</p></div></div>
+ <div class="grid">
+  <div class="card span-4 color-top" style="--accent:#ff9c43">
+   <h3>Change the target</h3>
+   <label for="targetSize">Target size</label><input id="targetSize" type="range" min="24" max="90" value="52">
+   <label for="targetDistance">Target distance</label><input id="targetDistance" type="range" min="0" max="80" value="45">
+   <p class="sub">Click the target to start it moving. Then track it and click accurately while it moves.</p>
+   <div class="statline"><div class="stat">Hits: <b id="hits">0</b></div><div class="stat">Attempts: <b id="attempts">0</b></div></div>
+   <button class="btn alt" id="resetTarget">Reset score</button>
+  </div>
+  <div class="card span-8">
+   <div class="target-area" id="targetArea"><button class="target" id="targetButton">HIT!</button></div>
+   <p class="feedback" id="targetFeedback">Click the target accurately. After every successful hit, it jumps to a new position farther away!</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="memory">
+ <div class="section-head"><div><div class="eyebrow">Activity 04 · Memory</div><h2>Working memory sequence game</h2><p class="sub">Short-term memory acts like a temporary working space and has limited capacity. Can you remember the sequence?</p></div></div>
+ <div class="grid">
+  <div class="card span-5 color-top" style="--accent:#21b78b">
+   <div class="icon">🧩</div><h3>How to play</h3><p>Watch the sequence, then repeat it by selecting the same symbols in the correct order.</p>
+   <div class="statline"><div class="stat">Level: <b id="level">1</b></div><div class="stat">Best: <b id="best">0</b></div></div>
+   <div class="actions"><button class="btn good" id="startMemory">Start game</button><button class="btn alt" id="resetMemory">Restart</button></div>
+   <p class="feedback" id="memoryFeedback">Ready? Press Start game.</p>
+  </div>
+  <div class="card span-7">
+   <div class="sim-stage"><div><div id="memoryPrompt" style="font-size:1.1rem;font-weight:900">Watch the sequence</div><div class="sequence" id="sequence"></div><div class="sequence" id="memoryChoices"><button class="answer" data-symbol="🔵">🔵 Blue</button><button class="answer" data-symbol="🟣">🟣 Purple</button><button class="answer" data-symbol="🟡">🟡 Yellow</button><button class="answer" data-symbol="🟢">🟢 Green</button></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="emotion">
+ <div class="section-head"><div><div class="eyebrow">Activity 05 · Emotion</div><h2>Emotion changes the experience</h2><p class="sub">Affect influences how people respond. Stress may make problem-solving harder, while a positive or relaxed state can support exploration.</p></div></div>
+ <div class="grid">
+  <div class="card span-4 color-top" style="--accent:#ed5aa7"><div class="icon">😣</div><h3>High stress</h3><p>Users may have difficulty solving problems and may be less tolerant of confusing interfaces.</p></div>
+  <div class="card span-4 color-top" style="--accent:#21b78b"><div class="icon">😌</div><h3>Relaxed</h3><p>Users may be more forgiving of shortcomings and more willing to explore.</p></div>
+  <div class="card span-4 color-top" style="--accent:#ff9c43"><div class="icon">✨</div><h3>Positive affect</h3><p>Aesthetically pleasing and rewarding interfaces can increase positive affect.</p></div>
+  <div class="card span-12">
+   <h3>Scenario: The submission button does not respond</h3><p>A student is close to a deadline. What design decision would best support the user?</p>
+   <div class="answers" id="emotionAnswers">
+    <button class="answer" data-correct="false">Show no feedback and let the user try again.</button>
+    <button class="answer" data-correct="true">Show clear status, explain the issue and preserve entered work.</button>
+    <button class="answer" data-correct="false">Clear the form and ask the user to start again.</button>
+    <button class="answer" data-correct="false">Use a vague warning with no next step.</button>
+   </div><div class="feedback" id="emotionFeedback"></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="modal">
+ <div class="section-head"><div><div class="eyebrow">Activity 06 · Interaction modes</div><h2>Multi-modal or multi-media?</h2><p class="sub">Multi-modal systems use more than one sense or mode of interaction. Multi-media systems use different media or content types to communicate information.</p></div></div>
+ <div class="grid">
+  <div class="card span-6 color-top" style="--accent:#16b9c9"><div class="icon">🖐️👁️🔊</div><h3>Multi-modal</h3><p>Combines interaction modes, such as visual, auditory and touch feedback.</p><span class="tag">Multiple senses / modes</span></div>
+  <div class="card span-6 color-top" style="--accent:#8057e8"><div class="icon">🎬🖼️🎵</div><h3>Multi-media</h3><p>Uses media such as video, animation, text, images and sound to communicate information.</p><span class="tag">Multiple media types</span></div>
+  <div class="card span-12"><h3>Quick classification</h3><p>A navigation app displays a map, speaks turn-by-turn directions and vibrates before a turn. Which idea is illustrated?</p>
+   <div class="actions"><button class="btn alt" id="multiModal">Multi-modal</button><button class="btn alt" id="multiMedia">Multi-media</button></div><div class="feedback" id="modalFeedback"></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="access">
+ <div class="section-head"><div><div class="eyebrow">Activity 07 · Individual differences</div><h2>Inclusive design challenge</h2><p class="sub">People differ in abilities, age, experience, language and context. Design should consider these differences.</p></div></div>
+ <div class="grid">
+  <div class="card span-4 color-top" style="--accent:#4169e1"><div class="icon">👁️</div><h3>Visual impairment</h3><p>Consider screen readers, clear text and meaningful alternatives to visual information.</p></div>
+  <div class="card span-4 color-top" style="--accent:#16b9c9"><div class="icon">👂</div><h3>Hearing impairment</h3><p>Provide text communication, captions and visual or gesture-based information.</p></div>
+  <div class="card span-4 color-top" style="--accent:#ed5aa7"><div class="icon">♿</div><h3>Physical impairment</h3><p>Consider speech input, eye gaze, gesture and predictive systems.</p></div>
+  <div class="card span-12">
+   <h3>Design decision</h3><p>A learning video contains spoken instructions but no captions. Which improvement is most appropriate for users with hearing impairment?</p>
+   <div class="answers" id="accessAnswers">
+    <button class="answer" data-correct="false">Make the background music louder.</button>
+    <button class="answer" data-correct="true">Add accurate captions or a text transcript.</button>
+    <button class="answer" data-correct="false">Use smaller text to create more screen space.</button>
+    <button class="answer" data-correct="false">Remove the video controls.</button>
+   </div><div class="feedback" id="accessFeedback"></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="quiz">
+ <div class="section-head"><div><div class="eyebrow">Final activity · Knowledge check</div><h2>Topic 11 mini quiz</h2><p class="sub">Answer all 10 questions. Your score will appear at the end.</p></div></div>
+ <div class="card color-top" style="--accent:#8057e8">
+  <div class="progress"><div id="quizProgress"></div></div>
+  <div class="statline"><div class="stat">Question <b id="qNumber">1</b> / 10</div><div class="stat">Score <b id="quizScore">0</b></div></div>
+  <div id="quizContent" style="margin-top:18px">
+   <div class="quiz-q" id="quizQuestion"></div><div class="answers" id="quizAnswers"></div><div class="feedback" id="quizFeedback"></div>
+   <div class="actions"><button class="btn" id="nextQuestion" disabled>Next question →</button></div>
+  </div>
+  <div id="quizResult" hidden></div>
+ </div>
+</section>
+</main>
+<footer>CSF3133 · Topic 11: HUMAN · Interactive learning resource<br>Explore the concepts, test ideas and think about the human behind every interface.</footer>
+<script>
+const $=id=>document.getElementById(id);
+// Sense selector
+const senseInfo={
+ sight:['👁️','Sight','The user reads labels, icons and visual feedback on the screen.'],
+ hearing:['👂','Hearing','The user receives spoken instructions, alerts or other sounds.'],
+ touch:['👆','Touch','The user feels tactile feedback, such as a click, vibration or pressure.'],
+ voice:['🎙️','Voice','The user provides input through speech or voice commands.'],
+ movement:['🕺','Movement','The system can use body position, gestures or movement as input.']
+};
+document.querySelectorAll('[data-sense]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-sense]').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ const d=senseInfo[b.dataset.sense];$('senseIcon').textContent=d[0];$('senseTitle').textContent=d[1];$('senseText').textContent=d[2];
+}));
+// Vision controls
+function updateVision(){
+ const br=+$('brightness').value,co=+$('contrast').value;
+ $('brightVal').textContent=br+'%';$('contrastVal').textContent=co+'%';
+ const bg=Math.round(80+br*1.75),fg=Math.round(255-(co*1.8));
+ $('visionSample').style.background=`rgb(${bg},${Math.min(255,bg+Math.round((100-br)*.35))},255)`;
+ $('visionSample').style.color=`rgb(${fg},${fg},${Math.min(255,fg+12)})`;
+ $('visionFeedback').textContent=co<35?'Low contrast: text may be difficult to distinguish.':br<35?'Low brightness: screen content may be hard to see.':'Good visibility. Keep text clear and readable.';
+}
+$('brightness').addEventListener('input',updateVision);$('contrast').addEventListener('input',updateVision);updateVision();
+// Fitts target: target relocates only after an accurate hit
+let hits=0,attempts=0,targetX=0,targetY=0;
+function targetBounds(){
+ const area=$('targetArea'),btn=$('targetButton');
+ return {maxX:Math.max(0,area.clientWidth-btn.offsetWidth-4),maxY:Math.max(0,area.clientHeight-btn.offsetHeight-4)};
+}
+function setTargetPosition(x,y){
+ const b=targetBounds();
+ targetX=Math.max(0,Math.min(b.maxX,x));targetY=Math.max(0,Math.min(b.maxY,y));
+ $('targetButton').style.left=targetX+'px';$('targetButton').style.top=targetY+'px';
+}
+function placeTarget(){
+ const btn=$('targetButton'),size=+$('targetSize').value,dist=+$('targetDistance').value;
+ btn.style.width=size+'px';btn.style.height=Math.max(34,size*.68)+'px';
+ const b=targetBounds();
+ setTargetPosition(8+(dist/100)*Math.max(0,b.maxX-16),Math.max(0,b.maxY*.28));
+}
+function jumpTarget(){
+ const b=targetBounds(),btn=$('targetButton');
+ const oldX=targetX,oldY=targetY;
+ const minDistance=(0.18+(+$('targetDistance').value/100)*0.48)*Math.hypot(b.maxX,b.maxY);
+ let best=null,bestDistance=-1;
+ // Try several candidate positions so the next target is meaningfully displaced.
+ for(let i=0;i<35;i++){
+  const x=Math.random()*b.maxX,y=Math.random()*b.maxY;
+  const d=Math.hypot(x-oldX,y-oldY);
+  if(d>bestDistance){bestDistance=d;best={x,y};}
+  if(d>=minDistance){best={x,y};break;}
+ }
+ btn.classList.remove('target-pop');void btn.offsetWidth;
+ setTargetPosition(best.x,best.y);
+ btn.classList.add('target-pop');
+}
+$('targetSize').addEventListener('input',placeTarget);
+$('targetDistance').addEventListener('input',placeTarget);
+$('targetButton').addEventListener('click',()=>{
+ attempts++;hits++;
+ $('hits').textContent=hits;$('attempts').textContent=attempts;
+ $('targetFeedback').textContent='Hit! The target jumped. Find its new position and click again.';
+ jumpTarget();
+});
+$('targetArea').addEventListener('click',e=>{
+ if(e.target!==$('targetButton')){
+  attempts++;$('attempts').textContent=attempts;
+  $('targetFeedback').textContent='Missed! Only an accurate hit moves the target. Try again.';
+ }
+});
+$('resetTarget').addEventListener('click',()=>{
+ hits=attempts=0;$('hits').textContent='0';$('attempts').textContent='0';
+ $('targetFeedback').textContent='Ready! Click the target. It will jump after each successful hit.';
+ placeTarget();
+});
+window.addEventListener('resize',placeTarget);
+placeTarget();
+// Memory game
+const symbols=['🔵','🟣','🟡','🟢'];let sequence=[],inputSeq=[],level=1,best=0,playing=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function startMemory(){
+ sequence=[];inputSeq=[];level=1;playing=false;$('level').textContent=level;$('memoryFeedback').textContent='Watch carefully...';
+ await nextMemoryRound();
+}
+async function nextMemoryRound(){
+ playing=false;inputSeq=[];sequence.push(symbols[Math.floor(Math.random()*symbols.length)]);
+ $('memoryPrompt').textContent='Watch the sequence';$('sequence').innerHTML='';
+ for(const s of sequence){const el=document.createElement('div');el.className='seqbox';el.textContent=s;$('sequence').appendChild(el);await wait(280);el.classList.add('active');await wait(520);el.classList.remove('active');}
+ // Hide the complete sequence before the player responds, so recall is tested.
+ await wait(350);
+ $('sequence').innerHTML='';
+ $('memoryPrompt').textContent='Your turn — repeat from memory!';
+ $('memoryFeedback').textContent='The sequence is hidden. Select the colours in the correct order.';
+ playing=true;
+}
+$('memoryChoices').querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{
+ if(!playing)return;const chosen=b.dataset.symbol,expected=sequence[inputSeq.length];inputSeq.push(chosen);
+ if(chosen!==expected){playing=false;$('memoryFeedback').textContent='Not quite! You reached level '+level+'. Press Start game to try again.';return;}
+ if(inputSeq.length===sequence.length){playing=false;best=Math.max(best,level);$('best').textContent=best;$('memoryFeedback').textContent='Excellent memory! Get ready for the next level.';level++;$('level').textContent=level;await wait(850);nextMemoryRound();}
+}));
+$('startMemory').addEventListener('click',startMemory);$('resetMemory').addEventListener('click',()=>{sequence=[];inputSeq=[];level=1;playing=false;$('level').textContent='1';$('sequence').innerHTML='';$('memoryPrompt').textContent='Watch the sequence';$('memoryFeedback').textContent='Game reset. Press Start game.';});
+// Scenario answer handlers
+function wireScenario(containerId,feedbackId,success){
+ document.querySelectorAll('#'+containerId+' .answer').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#'+containerId+' .answer').forEach(x=>x.classList.remove('correct','wrong'));
+  const ok=b.dataset.correct==='true';b.classList.add(ok?'correct':'wrong');
+  $(feedbackId).textContent=ok?success:'Try again. Think about clear feedback and reducing barriers for the user.';
+ }));
+}
+wireScenario('emotionAnswers','emotionFeedback','Good choice. Clear feedback and preserving user work reduce frustration and support recovery.');
+wireScenario('accessAnswers','accessFeedback','Exactly. Captions and transcripts provide access to spoken information.');
+$('multiModal').addEventListener('click',()=>{$('modalFeedback').textContent='Correct! The app combines visual, auditory and haptic interaction modes.';});
+$('multiMedia').addEventListener('click',()=>{$('modalFeedback').textContent='Not quite. The example combines different interaction modes, not just media formats.';});
+// Quiz
+const questions=[
+ ['Which statement best explains why understanding humans is important in HCI?',['It helps designers understand users’ capabilities and limitations.','It makes all interfaces look identical.','It removes the need to evaluate a system.','It focuses only on computer hardware.'],0,'Human capabilities and limitations have important implications for design.'],
+ ['Which input channel is primarily associated with typing and mouse control?',['Taste','Fingers','Smell','Hearing'],1,'Fingers are used for typing and mouse control.'],
+ ['Which three senses are emphasised as primary in the lecture’s HCI discussion?',['Smell, taste and touch','Vision, touch and hearing','Taste, smell and hearing','Vision, smell and taste'],1,'The lecture identifies vision, touch and hearing as the three primary senses in HCI.'],
+ ['What is the role of the retina in vision?',['It interprets meaning and context.','It receives the focused image.','It produces sound signals.','It controls body movement.'],1,'The image is focused upside-down on the retina before neural processing.'],
+ ['Which type of memory briefly holds information for immediate use?',['Long-term memory','Semantic memory','Short-term / working memory','Episodic memory'],2,'Working memory acts as a temporary scratch-pad for information.'],
+ ['What is one way information can be lost from long-term memory?',['Rehearsal','Interference','Recognition','Attention'],1,'Interference occurs when new or old information disrupts retrieval.'],
+ ['According to the lecture, what can negative affect do to thinking?',['Always improve creativity','Narrow thinking','Remove all errors','Increase memory capacity'],1,'Negative affect can make it harder to do even easy tasks and can narrow thinking.'],
+ ['What is the key difference between multi-modal and multi-media systems?',['They mean exactly the same thing.','Multi-modal uses multiple senses or modes; multi-media uses multiple media types.','Multi-modal uses only video.','Multi-media uses only touch.'],1,'Multi-modal concerns modes of interaction; multi-media concerns content or media types.'],
+ ['Which technology can support users with visual impairment by reading displayed text aloud?',['Screen reader','Data glove','Speech recognition only','Gesture sensor'],0,'Screen readers provide spoken access to textual information.'],
+ ['What is a common issue with gesture-based interaction?',['It cannot use movement.','It is always independent of the user.','It can be user-dependent and affected by co-articulation.','It works only with keyboards.'],2,'The lecture notes that gesture interaction can be user-dependent and variable, with co-articulation issues.']
+];
+let qIndex=0,score=0,answered=false;
+function renderQuiz(){
+ answered=false;const q=questions[qIndex];$('qNumber').textContent=qIndex+1;$('quizScore').textContent=score;
+ $('quizProgress').style.width=(qIndex/questions.length*100)+'%';$('quizQuestion').textContent=q[0];$('quizFeedback').textContent='';$('nextQuestion').disabled=true;
+ $('nextQuestion').textContent=qIndex===questions.length-1?'See my result':'Next question →';
+ $('quizAnswers').innerHTML='';
+ q[1].forEach((opt,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+opt;b.addEventListener('click',()=>{
+  if(answered)return;answered=true;const ok=i===q[2];if(ok)score++;
+  [...$('quizAnswers').children].forEach((el,j)=>{if(j===q[2])el.classList.add('correct');else if(j===i)el.classList.add('wrong');});
+  $('quizScore').textContent=score;$('quizFeedback').textContent=(ok?'Correct! ':'Not quite. ')+q[3];$('nextQuestion').disabled=false;
+ });$('quizAnswers').appendChild(b);});
+}
+$('nextQuestion').addEventListener('click',()=>{
+ if(!answered)return;
+ if(qIndex<questions.length-1){qIndex++;renderQuiz();}
+ else{$('quizContent').hidden=true;$('quizResult').hidden=false;$('quizProgress').style.width='100%';const pct=Math.round(score/questions.length*100);$('quizResult').innerHTML=`<div style="text-align:center;padding:22px"><div style="font-size:3rem">${pct>=80?'🏆':pct>=50?'🌟':'💪'}</div><h2>Your score: ${score}/${questions.length}</h2><p>${pct>=80?'Excellent work! You have a strong understanding of Topic 11.':pct>=50?'Good effort! Review the explanations and try again.':'Keep practising. Revisit the activities and take the quiz again.'}</p><button class="btn" id="retryQuiz">Try again</button></div>`;$('retryQuiz').addEventListener('click',()=>{qIndex=0;score=0;$('quizContent').hidden=false;$('quizResult').hidden=true;renderQuiz();});}
+});
+renderQuiz();
+</script>
+</body>
+</html>
